@@ -254,10 +254,10 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
 .c{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
 .c.wt::after{content:"";position:absolute;inset:0;border:1px solid var(--line);border-radius:inherit;pointer-events:none;z-index:2}
-.c svg.cp{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.c svg.cp{position:absolute;left:0;bottom:0;width:100%;height:auto;pointer-events:none}.c svg.cp path{pointer-events:visiblePainted;cursor:copy}
 .c .f{position:absolute;inset:0;border:0;background:none;padding:0;width:100%;cursor:copy}
-.c .f span{position:absolute;top:14px;right:14px;opacity:0;transition:opacity .15s;background:rgba(0,0,0,.6);color:#fff;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600}
-.c .f:hover span,.c .f:focus-visible span{opacity:1}
+.c .lb{position:absolute;z-index:3;pointer-events:none;top:12px;right:12px;opacity:0;transition:opacity .15s;background:rgba(0,0,0,.6);color:#fff;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.c:hover .lb,.c:focus-within .lb{opacity:1}
 .c .m{position:relative;pointer-events:none}
 .c h3{font-size:20px;margin-bottom:2px;font-weight:700;text-transform:none}
 .c small{display:block;font-size:13px;opacity:.85;margin-bottom:4px}
@@ -367,7 +367,7 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
 .scr button:hover{border-color:var(--ink)}
 .scr button::after{content:"Kopieer";position:absolute;bottom:6px;font-size:11.5px;font-weight:700;opacity:0;color:var(--mute)}
 .scr button:hover::after{opacity:1}
-.scr.blue button{background:var(--blue)}
+.scr.blue button{background:#11141b;border-color:#262b36}
 .scr.blue button::after{color:#fff}
 </style>
 <section class="sec" id="scribbles"><div class="in">
@@ -470,8 +470,9 @@ const C=[['prim','BANK Black','','000000','0, 0, 0','75% 68% 67% 90%'],['prim','
 ['pers','Matthy','Blauwe Ogen Blauw','33C1FF','51, 193, 255','60% 6% 0% 0%'],['pers','Raoul','Natuurlijk Groen','00B283','0, 178, 131','78% 1% 65% 0%'],['pers','Milo','Smiley Geel','FFDD33','255, 221, 51','2% 10% 90% 0%'],['pers','Koen','Vurig Oranje','FF8C1A','255, 140, 26','0% 55% 97% 0%'],['pers','Robbie','Brabants Rood','F23D3D','242, 61, 61','0% 61% 79% 0%']];
 const lum=h=>{const n=parseInt(h,16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
 const SW={"w": 595.3, "h": 715.5, "d": "M595.3 85.5L595.3 715.5L0.0 715.5L0.0 515.6L173.0 637.9C186.9 647.7 196.6 641.3 188.9 627.2L158.1 570.8C152.3 560.2 156.3 553.1 166.3 556.2L351.1 613.4C360.5 616.4 364.7 610.1 359.9 600.1L284.5 443.0C279.4 432.5 284.5 426.2 294.8 430.2L408.5 474.5C421.9 479.8 425.2 467.7 413.9 454.4L51.6 27.1C39.2 12.4 44.8 0.0 60.2 8.4L447.8 220.5C457.6 225.9 464.7 222.8 462.9 214.0L449.2 147.8C447.6 140.1 452.9 136.6 461.2 139.8L547.1 173.3C558.7 177.8 563.2 169.2 555.5 157.2L497.7 66.9C490.0 54.8 494.5 46.2 506.2 50.8L595.3 85.5Z"},SD={"000000":"#131519","FFFFFF":"#f0f1f2","0094FF":"#0089ff","0071F3":"#0066f2","FF6A00":"#ff501a","775AFF":"#634dff","FF005C":"#e50153","33C1FF":"#17a6e5","00B283":"#009983","FFDD33":"#ffc933","FF8C1A":"#ff7300","F23D3D":"#cc2929"};
-for(const g of ['prim','acc','pers'])$('#'+g).innerHTML=C.filter(c=>c[0]===g).map(([,n,sub,hex,rgb,cmyk])=>{const h='#'+hex.toLowerCase(),ink=g==='pers'||lum(hex)<=.6?'#fff':'#000';return `<div class="c${hex==='FFFFFF'?' wt':''}" style="background:${h};color:${ink}"><svg class="cp" viewBox="0 0 ${SW.w} ${SW.h}" aria-hidden="true"><path d="${SW.d}" fill="${SD[hex]||shade(h)}"/></svg><button class="f" data-cp="#${hex}" aria-label="Kopieer HEX van ${n}"><span>Kopieer #${hex}</span></button><div class="m"><h3>${n}</h3>${sub?`<small>${sub}</small>`:''}<dl><dt>HEX</dt><dd><button data-cp="#${hex}">${hex}</button></dd><dt>RGB</dt><dd><button data-cp="rgb(${rgb})">${rgb}</button></dd><dt>CMYK</dt><dd><button data-cp="${cmyk}">${cmyk}</button></dd></dl></div></div>`}).join('');
+for(const g of ['prim','acc','pers'])$('#'+g).innerHTML=C.filter(c=>c[0]===g).map(([,n,sub,hex,rgb,cmyk])=>{const h='#'+hex.toLowerCase(),sd=SD[hex]||shade(h),ink=g==='pers'||lum(hex)<=.6?'#fff':'#000';return `<div class="c${hex==='FFFFFF'?' wt':''}" style="background:${h};color:${ink}"><button class="f" data-cp="#${hex}" aria-label="Kopieer HEX van ${n}"></button><svg class="cp" viewBox="0 0 ${SW.w} ${SW.h}"><path d="${SW.d}" fill="${sd}" data-cp="${sd.toUpperCase()}" data-tone="1"><title>Kopieer ${sd.toUpperCase()}</title></path></svg><span class="lb">Kopieer #${hex}</span><div class="m"><h3>${n}</h3>${sub?`<small>${sub}</small>`:''}<dl><dt>HEX</dt><dd><button data-cp="#${hex}">${hex}</button></dd><dt>RGB</dt><dd><button data-cp="rgb(${rgb})">${rgb}</button></dd><dt>CMYK</dt><dd><button data-cp="${cmyk}">${cmyk}</button></dd></dl></div></div>`}).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copy(b.dataset.cp)});
+for(const g of ['prim','acc','pers'])$('#'+g).addEventListener('mouseover',e=>{const c=e.target.closest('.c');if(!c)return;const sp=c.querySelector('.lb'),p=c.querySelector('path[data-tone]');sp.textContent='Kopieer '+(e.target===p?p.dataset.cp:c.querySelector('.f').dataset.cp)});
 $('#cpcss').onclick=()=>copy(':root {\n'+C.map(c=>`  --bank-${c[1].replace(/^BANK /,'').toLowerCase().replace(/\s+/g,'-')}: #${c[3]};`).join('\n')+'\n}','CSS-variabelen');
 $('#cpfont').onclick=()=>copy(`/* Titels */\nfont-family: "Obviously", sans-serif;\nfont-weight: 900; /* Super */\nfont-style: italic;\ntext-transform: uppercase;\n\n/* Standaard teksten */\nfont-family: "Obviously", sans-serif;\nfont-weight: 500; /* Medium, of 400 voor Regular */`,'CSS');
 const TN={sup:'Obviously Super Italic',bld:'Obviously Bold Italic',med:'Obviously Medium',reg:'Obviously Regular'};
