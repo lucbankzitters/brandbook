@@ -40,27 +40,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .wrap{display:grid;grid-template-columns:240px minmax(0,1fr)}
 nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 20px;border-right:1px solid var(--line);background:var(--bg)}
-nav.side .lg{display:block;width:170px;margin:0 0 28px 4px}
 .lg svg,.fl svg{display:block;width:100%;height:auto}
-nav.side a{display:block;padding:7px 12px;border-radius:4px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
+nav.side a{display:block;padding:7px 12px;line-height:1.5;border-radius:4px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
 nav.side a:hover{color:var(--ink);background:var(--soft)}
 nav.side a.on{color:#fff;background:var(--blue)}
-nav.side .lg{display:block;width:110px;margin:0 0 22px 8px;padding:0;background:none}nav.side .lg:hover{background:none}
-nav.side .grp{margin:16px 12px 4px;font-size:12px;color:var(--mute);font-weight:700}
+nav.side .lg{display:block;width:104px;margin:4px 0 28px 12px;padding:0;background:none}nav.side .lg:hover{background:none}
+nav.side .grp{margin:22px 12px 6px;font-size:12px;color:var(--mute);font-weight:700;line-height:1.2}nav.side .lg+.grp{margin-top:0}
 .jump{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .25s,transform .25s}
 .jump.off{opacity:0;transform:translateY(12px);pointer-events:none}
 .jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-style:italic;text-transform:uppercase;font-size:13.5px}
 .jump a:hover{background:rgba(255,255,255,.16)}
 .jump a.up{padding:0 14px;font-style:normal}
-.jump .jt{display:none;margin:0 0 0 4px;width:66px;height:40px}.jump .jt .knob{width:32px;height:32px}.jump .jt[aria-checked=true] .knob{left:30px}.jump .jt svg{top:10px}.jump .jt .sun{right:8px}.jump .jt .moon{left:8px}
-nav.side .btn{margin-top:22px;width:100%;justify-content:center}
-.theme{position:relative;display:block;width:74px;height:38px;border-radius:999px;border:0;background:#b4b4b4;padding:0;margin:14px 0 0 4px;flex:none;color:#fff;transition:background .2s}
+.jump .jt{display:block;margin:0 0 0 4px;width:66px;height:40px}.jump .jt .knob{width:32px;height:32px}.jump .jt[aria-checked=true] .knob{left:30px}.jump .jt svg{top:10px}.jump .jt .sun{right:8px}.jump .jt .moon{left:8px}
+nav.side .btn{margin-top:24px;width:100%;justify-content:center}
+.theme{position:relative;display:block;width:74px;height:38px;border-radius:999px;border:0;background:#b4b4b4;padding:0;margin:18px 0 0;flex:none;color:#fff;transition:background .2s}
 .theme .knob{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff;transition:left .2s}
 .theme svg{position:absolute;top:9px;width:20px;height:20px;transition:opacity .2s}
 .theme .sun{right:10px}.theme .moon{left:10px;opacity:0}
 .theme[aria-checked=true]{background:#333}.theme[aria-checked=true] .knob{left:40px}.theme[aria-checked=true] .sun{opacity:0}.theme[aria-checked=true] .moon{opacity:1}
 
-@media(max-width:899px){.wrap{display:block}nav.side{position:sticky;top:0;z-index:20;height:auto;display:flex;gap:4px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);align-items:center}nav.side .lg{width:110px;margin:0 8px 0 0;flex:none}nav.side a{flex:none;font-size:14px}nav.side .grp,nav.side .btn{display:none}nav.side .theme{display:none}.jump a.up{display:none}.jump .jt{display:block}.jump.off{opacity:1;transform:none;pointer-events:auto}nav.side .lg{width:34px;margin:0 6px 0 0;flex:none}.jump{right:12px;bottom:12px}}
+@media(max-width:899px){.wrap{display:block}nav.side{position:sticky;top:0;z-index:20;height:auto;display:flex;gap:4px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);align-items:center}nav.side .lg{width:110px;margin:0 8px 0 0;flex:none}nav.side a{flex:none;font-size:14px}nav.side .grp,nav.side .btn{display:none}nav.side .lg{width:34px;margin:0 6px 0 0;flex:none}.jump{right:12px;bottom:12px}}
 </style>
 <div class="wrap">
 <nav class="side" aria-label="Hoofdstukken">
@@ -81,7 +80,6 @@ nav.side .btn{margin-top:22px;width:100%;justify-content:center}
   <a href="#scribbles">Scribbles</a>
   <a href="#downloads">Downloads</a>
   <button class="btn pink" data-dl="dl/bankzitters-brand-assets-compleet.zip">Alles downloaden</button>
-  <button class="theme" id="theme" role="switch" aria-checked="false" aria-label="Donkere modus"><span class="knob"></span><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6z" fill="currentColor"/></svg></button>
 </nav>
 <main>
 
@@ -395,7 +393,7 @@ footer .fl{width:170px;display:block}
 <footer><span id="flogo" class="fl"></span><span>Bankzitters brandbook 2025 · Team design</span></footer>
 </main>
 </div>
-<nav class="jump off" id="jump" aria-label="Snel naar"><a href="#merkverhaal">Merk</a><a href="#logo">Identiteit</a><a href="#top" class="up" aria-label="Naar boven">↑ Top</a><button class="theme jt" id="theme2" role="switch" aria-checked="false" aria-label="Donkere modus"><span class="knob"></span><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6z" fill="currentColor"/></svg></button></nav>
+<nav class="jump" id="jump" aria-label="Snel naar"><a href="#merkverhaal">Merk</a><a href="#logo">Identiteit</a><button class="theme jt" id="theme2" role="switch" aria-checked="false" aria-label="Donkere modus"><span class="knob"></span><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6z" fill="currentColor"/></svg></button></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -522,7 +520,6 @@ $('#dls').innerHTML=D.map(([f,n,s,z,m])=>`<div class="dlc${m?' main':''}"><div><
 
 // scroll offset = hoogte van de mobiele menubalk
 {const nv=$('nav.side'),fix=()=>{const h=innerWidth<900?nv.offsetHeight+'px':'0px',r=document.documentElement.style;r.scrollPaddingTop=h;r.setProperty('--navh',h)};fix();addEventListener('resize',fix)}
-{const j=$('#jump'),h=$('#top');new IntersectionObserver(([e])=>j.classList.toggle('off',e.isIntersecting),{threshold:.35}).observe(h)}
 // thema
 {const ts=$$('.theme'),r=document.documentElement;let saved=null;try{saved=localStorage.getItem('bz-theme')}catch(e){}
 if(saved)r.dataset.theme=saved;
