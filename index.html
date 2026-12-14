@@ -13,10 +13,10 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b0d12);--soft:light-dark(#f4f6f7,#151922);--line:light-dark(#e3e6ea,#262b36);--ink:light-dark(#000,#f4f6f7);--mute:light-dark(#5b616b,#9aa1ad);--blue:#0094ff;--pink:#ff005c;--card:light-dark(#fff,#11141b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:0;scroll-behavior:smooth}
+html{scroll-padding-top:0;scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Obviously,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.disp{font-family:Obviously,Impact,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.01em;margin:0}
-h2{font-size:clamp(36px,6vw,64px)}h3{font-size:22px;font-weight:700}
+h2{font-size:clamp(24px,7.3cqi,64px)}h3{font-size:22px;font-weight:700}
 p{margin:0 0 1em;max-width:68ch}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.sm{min-height:36px;padding:0 14px;font-size:14px}
 .btn.pink{background:var(--pink);color:#fff}
 .sec{padding:clamp(28px,4vw,52px) clamp(18px,4vw,56px) clamp(56px,8vw,104px);border-top:1px solid var(--line);min-height:calc(100vh - var(--navh,0px));min-height:calc(100svh - var(--navh,0px))}
-.sec>.in{max-width:1180px;margin:0 auto}
+.sec>.in{max-width:none;margin:0 auto;container-type:inline-size}
 .lede{font-size:19px;color:var(--mute);margin-top:14px}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
 .grid{display:grid;gap:18px}
@@ -412,8 +412,8 @@ async function save(filename,data){
   try{await DL.save({filename,data});toast(filename+' gedownload')}catch(e){const c=e&&e.code;if(c==='declined')return;toast(c==='rate_limited'?'Even geduld, probeer het zo opnieuw':'Downloaden lukte niet')}
 }
 const R=(n,f)=>Array.from({length:n},(_,i)=>f(i+1));
-const PK={logos:['bankzitters-logo-horizontaal.svg','bankzitters-logo-horizontaal.png','bankzitters-logo-verticaal.svg','bankzitters-logo-verticaal.png'],patronen:R(8,i=>`patroon-${i}.svg`).concat(R(8,i=>`patroon-${i}.png`)),scribbles:R(31,i=>`scribble-${String(i+1).padStart(2,'0')}.svg`),fotos:['foto-groep-vrijstaand.png','foto-ziggo-dome.jpg','foto-studio.jpg']};
-PK['brand-assets-compleet']=[].concat(PK.logos,PK.patronen,PK.scribbles,PK.fotos);
+const PK={logos:['bankzitters-logo-horizontaal.svg','bankzitters-logo-horizontaal.png','bankzitters-logo-verticaal.svg','bankzitters-logo-verticaal.png'],patronen:R(8,i=>`patroon-${i}.svg`).concat(R(8,i=>`patroon-${i}.png`)),scribbles:R(31,i=>`scribble-${String(i+1).padStart(2,'0')}.svg`)};
+PK['brand-assets-compleet']=[].concat(PK.logos,PK.patronen,PK.scribbles);
 let zl;const jszip=()=>zl||(zl=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>ok(window.JSZip);s.onerror=no;document.head.appendChild(s)}));
 async function pack(name){const fs=PK[name];toast('Pakket samenstellen…');try{const Z=await jszip(),z=new Z();let n=0;await Promise.all(fs.map(async f=>{const r=await fetch('assets/'+f);if(!r.ok)throw 0;z.file(f,await r.blob());toast(`Pakket samenstellen… ${++n}/${fs.length}`)}));await save(`bankzitters-${name}.zip`,await z.generateAsync({type:'blob'}))}catch(e){toast('Pakket maken lukte niet')}}
 async function saveUrl(url){const m=url.match(/^dl\/bankzitters-(.+)\.zip$/);if(m)return pack(m[1]);toast('Bezig met ophalen…');try{const r=await fetch(url);if(!r.ok)throw 0;await save(url.split('/').pop(),await r.blob())}catch(e){toast('Bestand ophalen lukte niet')}}
@@ -509,7 +509,7 @@ $('#scr').addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(
 drawS();
 
 // downloads
-const D=[['bankzitters-brand-assets-compleet.zip','Alle brand assets','Logo’s, patronen, scribbles en foto’s','4,5 MB',1],['bankzitters-logos.zip','Logo’s','Horizontaal en verticaal, SVG en PNG','185 KB'],['bankzitters-patronen.zip','Patronen','8 patronen, SVG en PNG','312 KB'],['bankzitters-scribbles.zip','Scribbles','31 scribbles als SVG','25 KB'],['bankzitters-fotos.zip','Foto’s','Groepsfoto vrijstaand, studio en Ziggo Dome','4 MB']];
+const D=[['bankzitters-brand-assets-compleet.zip','Alle brand assets','Logo’s, patronen en scribbles','0,5 MB',1],['bankzitters-logos.zip','Logo’s','Horizontaal en verticaal, SVG en PNG','185 KB'],['bankzitters-patronen.zip','Patronen','8 patronen, SVG en PNG','312 KB'],['bankzitters-scribbles.zip','Scribbles','31 scribbles als SVG','25 KB']];
 $('#dls').innerHTML=D.map(([f,n,s,z,m])=>`<div class="dlc${m?' main':''}"><div><b>${n}</b><span>${s} · ${z}</span></div><button class="btn sm" data-dl="dl/${f}">Download</button></div>`).join('');
 
 // scroll offset = hoogte van de mobiele menubalk
