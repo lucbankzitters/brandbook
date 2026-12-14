@@ -45,12 +45,19 @@ nav.side .lg{display:block;width:170px;margin:0 0 28px 4px}
 nav.side a{display:block;padding:7px 12px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
 nav.side a:hover{color:var(--ink);background:var(--soft)}
 nav.side a.on{color:#fff;background:var(--blue)}
-nav.side .grp{margin:18px 12px 6px;}nav.side .grp:first-of-type{margin-top:4px}nav.side .grp{font-size:12px;color:var(--mute);font-weight:700}
+nav.side .lg{display:block;width:110px;margin:0 0 22px 8px;padding:0;background:none}nav.side .lg:hover{background:none}
+nav.side .grp{margin:16px 12px 4px;font-size:12px;color:var(--mute);font-weight:700}
+.jump{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .25s,transform .25s}
+.jump.off{opacity:0;transform:translateY(12px);pointer-events:none}
+.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-style:italic;text-transform:uppercase;font-size:13.5px}
+.jump a:hover{background:rgba(255,255,255,.16)}
+.jump a.up{padding:0 14px;font-style:normal}
 nav.side .btn{margin-top:22px;width:100%;justify-content:center}
-@media(max-width:899px){.wrap{display:block}nav.side{position:sticky;top:0;z-index:20;height:auto;display:flex;gap:4px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);align-items:center}nav.side .lg{width:110px;margin:0 8px 0 0;flex:none}nav.side a{flex:none;font-size:14px}nav.side .grp,nav.side .btn{display:none}}
+@media(max-width:899px){.wrap{display:block}nav.side{position:sticky;top:0;z-index:20;height:auto;display:flex;gap:4px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);align-items:center}nav.side .lg{width:110px;margin:0 8px 0 0;flex:none}nav.side a{flex:none;font-size:14px}nav.side .grp,nav.side .btn{display:none}nav.side .lg{width:34px;margin:0 6px 0 0;flex:none}.jump{right:12px;bottom:12px}}
 </style>
 <div class="wrap">
 <nav class="side" aria-label="Hoofdstukken">
+  <a href="#top" class="lg" id="navlogo" aria-label="Naar boven"></a>
   <div class="grp">Merk</div>
   <a href="#merkverhaal">Merkverhaal</a>
   <a href="#ambitie">Ambitie</a>
@@ -370,7 +377,7 @@ nav.side .btn{margin-top:22px;width:100%;justify-content:center}
 .dlc.main{grid-column:1/-1;background:var(--blue);color:#fff}.dlc.main span{color:#fff;opacity:.85}.dlc.main .btn{background:#fff;color:#000}
 footer{padding:40px clamp(18px,4vw,56px);background:#000;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;font-size:14px}
 footer .fl{width:170px;display:block}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200%);visibility:hidden;background:#000;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;z-index:50;transition:transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+#toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,200%);visibility:hidden;background:#000;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;z-index:50;transition:transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 </style>
 <section class="sec" id="downloads"><div class="in">
@@ -380,6 +387,7 @@ footer .fl{width:170px;display:block}
 <footer><span id="flogo" class="fl"></span><span>Bankzitters brandbook 2025 · Team design</span></footer>
 </main>
 </div>
+<nav class="jump off" id="jump" aria-label="Snel naar"><a href="#merkverhaal">Merk</a><a href="#logo">Identiteit</a><a href="#top" class="up" aria-label="Naar boven">↑ Top</a></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -395,7 +403,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
 async function copy(txt,label){try{await navigator.clipboard.writeText(txt);toast((label||txt.slice(0,30))+' gekopieerd')}catch(e){toast('Kopiëren lukte niet in deze weergave')}}
 let DL=null;const dlReady=(window.claude&&claude.use)?claude.use('downloads').then(d=>DL=d).catch(()=>null):Promise.resolve(null);
+const inClaude=!!(window.claude&&claude.use);
+function plainSave(filename,data){const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(filename+' gedownload')}
 async function save(filename,data){
+  if(!inClaude)return plainSave(filename,data);
   if(!DL)await Promise.race([dlReady,new Promise(r=>setTimeout(r,1500))]);
   if(!DL){toast('Downloaden kan niet in deze weergave: open het brandbook op claude.ai');return}
   try{await DL.save({filename,data});toast(filename+' gedownload')}catch(e){const c=e&&e.code;if(c==='declined')return;toast(c==='rate_limited'?'Even geduld, probeer het zo opnieuw':'Downloaden lukte niet')}
@@ -411,7 +422,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(b
 // logos
 const L={h:LOGO_H,v:LOGO_V};
 const logoEl=(k,cls='logo')=>L[k].replace('<svg ',`<svg class="${cls}" role="img" aria-label="Bankzitters logo" `);
-$('#herologo').innerHTML=logoEl('h','');$('#flogo').innerHTML=logoEl('h','');
+$('#herologo').innerHTML=logoEl('h','');$('#flogo').innerHTML=logoEl('h','');$('#navlogo').innerHTML=logoEl('v','');
 // hero bg
 {const p=PATS[0];const s=$('#herobg');s.setAttribute('viewBox',`0 0 ${p.w} ${p.h}`);s.innerHTML=`<path d="${p.d}" fill="#0a86ef" opacity=".55"/>`}
 
@@ -503,8 +514,9 @@ $('#dls').innerHTML=D.map(([f,n,s,z,m])=>`<div class="dlc${m?' main':''}"><div><
 
 // scroll offset = hoogte van de mobiele menubalk
 {const nv=$('nav.side'),fix=()=>{const h=innerWidth<900?nv.offsetHeight+'px':'0px',r=document.documentElement.style;r.scrollPaddingTop=h;r.setProperty('--navh',h)};fix();addEventListener('resize',fix)}
+{const j=$('#jump'),h=$('#top');new IntersectionObserver(([e])=>j.classList.toggle('off',e.isIntersecting),{threshold:.35}).observe(h)}
 // scrollspy
-const links=$$('nav.side a[href^="#"]').filter(a=>a.id!=='navlogo');
+const links=$$('nav.side a[href^="#"]').filter(a=>a.id!=='navlogo'&&!a.classList.contains('grp'));
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=links.find(a=>a.classList.contains('on'));const nv=$('nav.side');if(on&&innerWidth<900)nv.scrollTo({left:on.offsetLeft-nv.clientWidth/2+on.offsetWidth/2})}},{rootMargin:'-45% 0px -50% 0px'});
 $$('section.sec').forEach(s=>io.observe(s));
 }
