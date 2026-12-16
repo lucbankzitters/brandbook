@@ -230,13 +230,13 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
 .mis figcaption{font-size:13.5px;margin-top:8px;color:var(--mute)}
 </style>
 <section class="sec" id="logo"><div class="in">
-  <div class="head"><div><h2>Logo</h2><p class="lede">Het logo is altijd wit met de Bankzitters-zwarte extrusie. Kopieer de SVG direct naar Figma, Illustrator of After Effects.</p></div>
+  <div class="head"><div><h2>Logo</h2><p class="lede">Het logo is altijd wit met de Bankzitters-zwarte extrusie. Kopieer het als afbeelding voor Canva en Google Docs, of als SVG voor Figma, Illustrator en After Effects.</p></div>
     <div class="tabs" role="group" aria-label="Logovariant"><button class="chip" data-lv="h" aria-pressed="true">Horizontaal</button><button class="chip" data-lv="v" aria-pressed="false">Verticaal</button></div></div>
   <div class="stage" id="stage"></div>
   <div class="lbar">
     <div class="bgs" id="bgs" role="group" aria-label="Achtergrond"></div>
     <div class="acts">
-      <button class="btn sm ghost" id="cpsvg">SVG kopiëren</button>
+      <button class="btn sm ghost" id="cpimg">Afbeelding kopiëren</button><button class="btn sm ghost" id="cpsvg">SVG kopiëren</button>
       <button class="btn sm ghost" id="dlsvg">SVG</button>
       <button class="btn sm" id="dlpng">PNG (transparant)</button>
     </div>
@@ -355,7 +355,7 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
       <div><h3>Horizontaal</h3><div class="thumbs h" id="pth"></div><h3 style="margin-top:16px">Verticaal</h3><div class="thumbs v" id="ptv"></div></div>
       <div><h3>Kleur</h3><div class="dots" id="pcol"></div></div>
       <div><h3>Exporteren</h3><div class="sizes" id="psz"></div>
-        <div class="acts" style="margin-top:12px"><button class="btn sm ghost" id="pcp">SVG kopiëren</button><button class="btn sm ghost" id="psvg">SVG</button><button class="btn sm" id="ppng">PNG</button></div></div>
+        <div class="acts" style="margin-top:12px"><button class="btn sm ghost" id="pimg">Afbeelding kopiëren</button><button class="btn sm ghost" id="pcp">SVG kopiëren</button><button class="btn sm ghost" id="psvg">SVG</button><button class="btn sm" id="ppng">PNG</button></div></div>
     </div>
   </div>
 </div></section>
@@ -371,8 +371,8 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
 .scr.blue button::after{color:#fff}
 </style>
 <section class="sec" id="scribbles"><div class="in">
-  <div class="head"><div><h2>Scribbles</h2><p class="lede">Extra handgetekende elementen voor thumbnails, overlays en socials. Klik om de SVG in de gekozen kleur te kopiëren.</p></div>
-    <div class="acts"><div class="tabs" role="group" aria-label="Kleur scribbles" id="scol"></div><button class="btn sm ghost" data-dl="dl/bankzitters-scribbles.zip">Alle scribbles (zip)</button></div></div>
+  <div class="head"><div><h2>Scribbles</h2><p class="lede">Extra handgetekende elementen voor thumbnails, overlays en socials. Klik om er een in de gekozen kleur te kopiëren: als afbeelding voor Canva en Google Docs, of als SVG voor Figma en Illustrator.</p></div>
+    <div class="acts"><div class="tabs" role="group" aria-label="Kleur scribbles" id="scol"></div><div class="tabs" role="group" aria-label="Kopiëren als" id="sfmt"><button class="chip" aria-pressed="true" data-f="img">Afbeelding</button><button class="chip" aria-pressed="false" data-f="svg">SVG</button></div><button class="btn sm ghost" data-dl="dl/bankzitters-scribbles.zip">Alle scribbles (zip)</button></div></div>
   <div class="scr" id="scr"></div>
 </div></section>
 
@@ -407,6 +407,9 @@ const PATS=[{"w": 1069.2, "h": 601.4, "d": "M-851.2 1102.5L-240.9 1539.0C-230.4 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+const vb=svg=>{const m=svg.match(/viewBox="([^"]+)"/);const a=m[1].split(/[ ,]+/).map(Number);return [a[2],a[3]]};
+function svgToPng(svg,w,h){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));img.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/png')};img.onerror=no;img.src=u})}
+async function copyImg(svg,w,h){if(!w||!h){const [a,b]=vb(svg);if(!w)w=h?Math.round(h*a/b):2000;if(!h)h=Math.round(w*b/a)}try{if(!window.ClipboardItem||!navigator.clipboard||!navigator.clipboard.write)throw 0;await navigator.clipboard.write([new ClipboardItem({'image/png':svgToPng(svg,w,h)})]);toast('Afbeelding gekopieerd: plak in Canva of Google Docs')}catch(e){toast('Afbeelding kopiëren lukt niet in deze browser, download de PNG')}}
 async function copy(txt,label){try{await navigator.clipboard.writeText(txt);toast((label||txt.slice(0,30))+' gekopieerd')}catch(e){toast('Kopiëren lukte niet in deze weergave')}}
 let DL=null;const dlReady=(window.claude&&claude.use)?claude.use('downloads').then(d=>DL=d).catch(()=>null):Promise.resolve(null);
 const inClaude=!!(window.claude&&claude.use);
@@ -456,6 +459,7 @@ $('#bgs').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(
 $$('[data-lv]').forEach(b=>b.onclick=()=>{lv=b.dataset.lv;$$('[data-lv]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawStage()});
 const lname=()=>'bankzitters-logo-'+(lv==='h'?'horizontaal':'verticaal');
 $('#cpsvg').onclick=()=>copy(L[lv],'SVG');
+$('#cpimg').onclick=()=>copyImg(L[lv],lv==='h'?2400:1400);
 $('#dlsvg').onclick=()=>save(lname()+'.svg',L[lv]);
 $('#dlpng').onclick=()=>saveUrl('assets/'+lname()+'.png');
 drawStage();stRO.observe($('#stage'));
@@ -500,6 +504,7 @@ $('#psz').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(
 $('#pcol').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;pc=+b.dataset.pc;$$('#pcol button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawP()});
 const pdims=()=>{const p=PATS[pi],w=SZ(p)[ps][1];const portrait=p.h>p.w;return portrait?[w,Math.round(w*16/9)]:[w,Math.round(w*9/16)]};
 const pfile=ext=>`bankzitters-patroon-${pi+1}-${PC[pc][0].toLowerCase().replace(/\s+/g,'-')}-${pdims().join('x')}.${ext}`;
+$('#pimg').onclick=()=>{const [w,h]=pdims();copyImg(psvg(pi,pc,w,h),w,h)};
 $('#pcp').onclick=()=>{const [w,h]=pdims();copy(psvg(pi,pc,w,h),'SVG')};
 $('#psvg').onclick=()=>{const [w,h]=pdims();save(pfile('svg'),psvg(pi,pc,w,h))};
 $('#ppng').onclick=()=>{const [w,h]=pdims();const img=new Image();const url=URL.createObjectURL(new Blob([psvg(pi,pc,w,h)],{type:'image/svg+xml'}));
@@ -512,7 +517,8 @@ const scol=(s,c)=>s.replace(/#000000/g,c);
 function drawS(){$('#scr').className='scr'+(sc===1?' blue':'');$('#scr').innerHTML=SCRIB.map((s,i)=>`<button data-si="${i}" aria-label="Kopieer scribble ${i+1}">${scol(s,SCC[sc][1])}</button>`).join('')}
 $('#scol').innerHTML=SCC.map(([n],i)=>`<button class="chip" aria-pressed="${i===0}" data-sc="${i}">${n}</button>`).join('');
 $('#scol').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;sc=+b.dataset.sc;$$('#scol button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawS()});
-$('#scr').addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(b)copy(scol(SCRIB[b.dataset.si],SCC[sc][1]),'Scribble-SVG')});
+let sf='img';$('#sfmt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;sf=b.dataset.f;$$('#sfmt button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#scr').addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(!b)return;const v=scol(SCRIB[b.dataset.si],SCC[sc][1]);sf==='img'?copyImg(v,0,600):copy(v,'Scribble-SVG')});
 drawS();
 
 // downloads
