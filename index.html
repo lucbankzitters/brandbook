@@ -41,11 +41,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wrap{display:grid;grid-template-columns:240px minmax(0,1fr)}
 nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 20px;border-right:1px solid var(--line);background:var(--bg)}
 .lg svg,.fl svg{display:block;width:100%;height:auto}
-nav.side a{display:block;padding:7px 12px;line-height:1.5;border-radius:4px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
+nav.side a{display:block;padding:7px 12px;line-height:1.5;border-radius:4px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px}
 nav.side a:hover{color:var(--ink);background:var(--soft)}
 nav.side a.on{color:#fff;background:var(--blue)}
 nav.side .lg{display:block;width:104px;margin:4px 0 28px 12px;padding:0;background:none}nav.side .lg:hover{background:none}
-nav.side .grp{margin:22px 12px 6px;font-size:12px;color:var(--mute);font-weight:700;line-height:1.2}nav.side .lg+.grp{margin-top:0}
+nav.side .grp{margin:22px 12px 6px;font-size:14px;color:var(--ink);font-weight:700;font-style:italic;line-height:1.2}nav.side .lg+.grp{margin-top:0}
 .jump{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .25s,transform .25s}
 .jump.off{opacity:0;transform:translateY(12px);pointer-events:none}
 .jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-style:italic;text-transform:uppercase;font-size:13.5px}
@@ -108,6 +108,19 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
 </header>
 
 <style>
+@media(min-width:900px){
+.sec.fill{display:flex;flex-direction:column;--t:clamp(19px,1.7vw,26px)}
+.sec.fill>.in{flex:1;display:flex;flex-direction:column;width:100%}
+.fill .cards{gap:16px}
+.fill .card{display:flex;flex-direction:column;padding:clamp(24px,2.4vw,36px)}
+.fill h3,.fill .card h3,.fill.tvp .grp2 h3,.fill.tvp .vb{font-size:var(--t);margin-bottom:12px;line-height:1.2}
+.fill p,.fill .lede,.fill .card>p,.fill .card ul,.fill .card li,.fill .txt2 .lead,.fill .txt2 p,.fill.tvp .grp2 p{font-size:var(--t);line-height:1.5;color:inherit}
+.fill .lede{max-width:none;margin-top:14px}
+.fill .txt2 .lead{margin-bottom:1em}
+.fill.tvp .grp2{margin-bottom:clamp(28px,4vh,48px)}
+}
+.fill.tvp .grp2 h3{font-size:clamp(20px,1.7vw,26px)}
+}
 .txt2{max-width:none}.txt2 p{max-width:none}
 .txt2 .lead{font-size:clamp(19px,1.9vw,22px);line-height:1.5;margin-bottom:18px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
@@ -125,7 +138,7 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
 .emo{display:flex;flex-wrap:wrap;gap:10px;margin-top:0;align-items:center}
 .emo button{font-size:34px;width:72px;height:72px;border-radius:4px;border:1px solid var(--line);background:var(--card)}
 </style>
-<section class="sec" id="merkverhaal"><div class="in">
+<section class="sec fill" id="merkverhaal"><div class="in">
   <div class="head"><h2>Merkverhaal</h2></div>
   <div class="txt2">
     <p class="lead">Wat begon als vijf vrienden met een passie voor humor en entertainment, groeide al snel uit tot een van de grootste online collectieven van Nederland. Met spontane video’s vol plezier, herkenbare humor en een hechte groepsdynamiek wisten we jongeren direct te raken.</p>
@@ -133,7 +146,7 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
   </div>
 </div></section>
 
-<section class="sec" id="ambitie"><div class="in">
+<section class="sec fill" id="ambitie"><div class="in">
   <div class="head"><h2>Merkambitie</h2></div>
   <div class="cards">
     <div class="card"><h3>Missie</h3><p>We willen jongeren een plek geven waar ze zichzelf kunnen zijn, kunnen lachen en even de drukte van de dag kunnen vergeten.</p></div>
@@ -142,7 +155,7 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
   </div>
 </div></section>
 
-<section class="sec" id="kernwaarden"><div class="in">
+<section class="sec fill" id="kernwaarden"><div class="in">
   <div class="head"><h2>Kernwaarden</h2></div>
   <div class="cards">
     <div class="card"><h3>Humor</h3><p>Humor is de basis van alles wat we doen. Met onze eigen, speelse stijl maken we luchtige content die zorgt voor vermaak en een glimlach – elke keer weer.</p></div>
@@ -153,7 +166,7 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
   </div>
 </div></section>
 
-<section class="sec" id="reason-to-believe"><div class="in">
+<section class="sec fill" id="reason-to-believe"><div class="in">
   <div class="head"><h2>Reason to believe</h2></div>
   <div class="cards">
     <div class="card"><h3>Cijfers &amp; community</h3><ul><li>Tientallen miljoenen views per maand</li><li>De meest relevante YouTube-groep van Nederland</li><li>#1 meest bekeken YouTube-video uit 2024</li><li>Drie keer Ziggo Dome uitverkocht</li><li>Een loyale fanbase: de grootste vriendengroep van Nederland</li></ul></div>
@@ -161,7 +174,7 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
   </div>
 </div></section>
 
-<section class="sec" id="persoonlijkheid"><div class="in">
+<section class="sec fill" id="persoonlijkheid"><div class="in">
   <div class="head"><div><h2>Merkpersoonlijkheid</h2><p class="lede">Gedreven team</p></div></div>
   <div class="txt2">
     <p class="lead">Wij zijn de entertainer. Speels, energiek en altijd gericht op plezier. Met humor, spontaniteit en een vleugje rebellie trekken we de aandacht en zorgen we voor ontspanning. We brengen positiviteit en verrassingen en geven jongeren een moment om te ontsnappen aan de dagelijkse sleur.</p>
@@ -169,7 +182,7 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
   </div>
 </div></section>
 
-<section class="sec" id="tone-of-voice"><div class="in">
+<section class="sec fill" id="tone-of-voice"><div class="in">
   <div class="head"><div><h2>Tone of voice</h2><p class="lede">Onze tone of voice is luchtig, speels en altijd gericht op vermaak – met een gedurfde twist. We zeggen waar het op staat, schuwen geen scherpe opmerkingen en spelen graag met grenzen, zonder onze authenticiteit te verliezen.</p></div></div>
   <div class="cards" id="tov"></div>
 </div></section>
@@ -180,13 +193,13 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
 .tvp .grp2 h3{font-size:20px;font-weight:700;margin:0 0 6px}
 .tvp .grp2 p{margin:0;max-width:none;font-size:clamp(17px,1.5vw,19px);line-height:1.55}
 </style>
-<section class="sec tvp" id="tov-voorbeelden"><div class="in">
+<section class="sec tvp fill" id="tov-voorbeelden"><div class="in">
   <div class="head"><h2>Tone of voice</h2></div>
   <div class="vb">Voorbeelden:</div>
   <div id="tovx1"></div>
 </div></section>
 
-<section class="sec tvp" id="tov-voorbeelden-2"><div class="in">
+<section class="sec tvp fill" id="tov-voorbeelden-2"><div class="in">
   <div class="head"><h2>Tone of voice</h2></div>
   <div class="vb">Voorbeelden:</div>
   <div id="tovx2"></div>
@@ -377,9 +390,9 @@ nav.side .btn{margin-top:24px;width:100%;justify-content:center}
 </div></section>
 
 <style>
-.dls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px}
+.dls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .dlc{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 20px 20px 24px;border-radius:4px;background:var(--soft)}
-.dlc .btn{flex:none}.dlc b{display:block;font-size:18px}.dlc span{color:var(--mute);font-size:14px}
+.dlc .btn{flex:none}.dlc .sz{display:block;margin-top:2px;opacity:.8}.dlc:not(.main){flex-direction:column;align-items:flex-start;justify-content:space-between;gap:16px}@media(max-width:900px){.dls{grid-template-columns:1fr}}.dlc b{display:block;font-size:18px}.dlc span{display:block;color:var(--mute);font-size:14px}
 .dlc.main{grid-column:1/-1;background:var(--blue);color:#fff}.dlc.main span{color:#fff;opacity:.85}.dlc.main .btn{background:#fff;color:#000}
 footer{padding:40px clamp(18px,4vw,56px);background:#000;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;font-size:14px}
 footer .fl{width:170px;display:block}
@@ -523,7 +536,7 @@ drawS();
 
 // downloads
 const D=[['bankzitters-brand-assets-compleet.zip','Alle brand assets','Logo’s, patronen en scribbles','0,5 MB',1],['bankzitters-logos.zip','Logo’s','Horizontaal en verticaal, SVG en PNG','185 KB'],['bankzitters-patronen.zip','Patronen','8 patronen, SVG en PNG','312 KB'],['bankzitters-scribbles.zip','Scribbles','31 scribbles als SVG','25 KB']];
-$('#dls').innerHTML=D.map(([f,n,s,z,m])=>`<div class="dlc${m?' main':''}"><div><b>${n}</b><span>${s} · ${z}</span></div><button class="btn sm" data-dl="dl/${f}">Download</button></div>`).join('');
+$('#dls').innerHTML=D.map(([f,n,s,z,m])=>`<div class="dlc${m?' main':''}"><div><b>${n}</b><span>${s}</span><span class="sz">${z}</span></div><button class="btn sm" data-dl="dl/${f}">Download</button></div>`).join('');
 
 // scroll offset = hoogte van de mobiele menubalk
 {const nv=$('nav.side'),fix=()=>{const h=innerWidth<900?nv.offsetHeight+'px':'0px',r=document.documentElement.style;r.scrollPaddingTop=h;r.setProperty('--navh',h)};fix();addEventListener('resize',fix)}
